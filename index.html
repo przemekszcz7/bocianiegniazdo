@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drukarnia Bocianie Gniazdo – Turek · Druk i Reklama</title>
+  <meta name="description" content="Drukarnia Bocianie Gniazdo w Turku. Ulotki, wizytówki, banery, koszulki, oklejanie aut i gadżety reklamowe. Szybka realizacja. Tel: 607 242 901" />
+  <link rel="icon" type="image/png" href="https://i.ibb.co/mrC3rGHT/475732251-1369475040856137-6380874617741974491-n-Photoroom.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --dark: #2B2A28;
+      --light: #FEFEFE;
+      --orange: #EC6221;
+      --dark-surface: #1E1D1B;
+      --mid-dark: #3A3936;
+      --warm-gray: #6A6A65;
+      --light-gray: #E8E6E2;
+      --orange-hover: #D4531A;
+      --orange-light: #F07840;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; padding: 0;
+      background-color: var(--dark);
+      font-family: 'Barlow', sans-serif;
+      color: var(--light);
+      overflow-x: hidden;
+    }
+    *, *::before, *::after { box-sizing: border-box; border-radius: 0 !important; }
+    h1, h2, h3, p { margin: 0; }
+    a { text-decoration: none; color: inherit; }
+    
+    .container {
+      width: 100%; max-width: 1120px;
+      margin: 0 auto; padding: 0 24px;
+    }
+    .section-padding { padding: 88px 0; }
+    
+    /* Nav */
+    .navbar {
+      position: sticky; top: 0; z-index: 100;
+      background-color: var(--dark);
+      border-bottom: 2px solid var(--orange);
+      padding: 10px 0;
+    }
+    .nav-container {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 12px; }
+    .nav-logo-img { width: 38px; height: 38px; object-fit: cover; }
+    .nav-logo-text { display: flex; flex-direction: column; }
+    .logo-name {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
+      font-size: 1.1rem; color: var(--light); letter-spacing: 0.06em; line-height: 1;
+    }
+    .logo-sub {
+      font-family: 'Barlow', sans-serif; font-weight: 300;
+      font-size: 0.72rem; color: var(--warm-gray); text-transform: uppercase;
+      letter-spacing: 0.1em; line-height: 1.1; margin-top: 2px;
+    }
+    .nav-menu { display: flex; align-items: center; gap: 24px; }
+    .nav-link {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 600;
+      font-size: 0.875rem; color: rgba(254, 254, 254, 0.65);
+      text-transform: uppercase; letter-spacing: 0.1em;
+      transition: color 0.2s ease;
+    }
+    .nav-link:hover { color: var(--orange); }
+    .nav-phone-desktop {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      color: var(--orange); font-size: 1rem; transition: color 0.2s ease;
+    }
+    .nav-phone-desktop:hover { color: var(--orange-light); }
+    .nav-phone-mobile { display: none; }
+    .nav-toggle { display: none; }
+    .nav-hamburger { display: none; cursor: pointer; width: 24px; height: 18px; position: relative; z-index: 110; }
+    .nav-hamburger span {
+      display: block; position: absolute; height: 2px; width: 100%;
+      background: var(--light); left: 0; transition: .25s ease-in-out;
+    }
+    .nav-hamburger span:nth-child(1) { top: 0; }
+    .nav-hamburger span:nth-child(2) { top: 8px; }
+    .nav-hamburger span:nth-child(3) { top: 16px; }
+
+    /* Hero */
+    .hero {
+      position: relative; min-height: 100vh;
+      background-color: var(--dark);
+      display: flex; flex-direction: column; justify-content: flex-end;
+      overflow: hidden;
+    }
+    .texture-bg {
+      position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 20px);
+      pointer-events: none;
+    }
+    .hero-vertical {
+      position: absolute; top: 40px; right: 40px;
+      writing-mode: vertical-rl; transform: rotate(180deg);
+      font-weight: 300; color: rgba(255,255,255,0.08);
+      font-size: 0.7rem; letter-spacing: 0.25em; z-index: 2;
+    }
+    .hero-bg-num {
+      position: absolute; bottom: -40px; right: 20px;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
+      color: rgba(255,255,255,0.03); font-size: clamp(12rem, 30vw, 22rem);
+      line-height: 1; pointer-events: none; user-select: none; z-index: 1;
+    }
+    .hero-content {
+      position: relative; z-index: 5;
+      width: 100%; max-width: 1120px;
+      margin: 0 auto; padding: 0 max(40px, 6vw) max(72px, 10vh);
+    }
+    .hero-label {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 600;
+      color: var(--orange); font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase;
+    }
+    .thick-rule { width: 72px; height: 4px; background-color: var(--orange); margin: 16px 0; }
+    .hero-title { display: flex; flex-direction: column; margin-bottom: 24px; }
+    .hero-title span:nth-child(1) {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
+      color: var(--light); font-size: clamp(3.5rem, 9vw, 8rem); line-height: 0.9; letter-spacing: 0.01em;
+    }
+    .hero-title span.highlight {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
+      color: var(--orange); font-size: clamp(3.5rem, 9vw, 8rem); line-height: 0.9; letter-spacing: 0.01em;
+    }
+    .hero-title span.subtitle {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 400;
+      color: rgba(254, 254, 254, 0.35); font-size: clamp(2.5rem, 6vw, 5.5rem);
+      line-height: 0.9; letter-spacing: 0.01em; margin-top: 5px;
+    }
+    .hero-desc {
+      font-weight: 300; color: rgba(254, 254, 254, 0.55);
+      font-size: 1.05rem; line-height: 1.74; max-width: 460px; margin-bottom: 32px;
+    }
+    .hero-links { display: flex; gap: 24px; }
+    .hero-link-primary {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      color: var(--orange); font-size: 1rem; text-transform: uppercase;
+      transition: color 0.2s ease;
+    }
+    .hero-link-primary:hover { color: var(--light); }
+    .hero-link-secondary {
+      font-weight: 400; color: rgba(254, 254, 254, 0.3); font-size: 1rem;
+      transition: color 0.2s ease;
+    }
+    .hero-link-secondary:hover { color: rgba(254, 254, 254, 0.65); }
+
+    /* Section Labels and Titles */
+    .section-label {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 600;
+      font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--orange); margin-bottom: 8px; display: block;
+    }
+    .section-title-dark {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: clamp(2rem, 5vw, 3.8rem); line-height: 0.95; letter-spacing: 0.01em;
+      color: var(--dark); margin: 0;
+    }
+    .section-title-light {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: clamp(2rem, 5vw, 3.8rem); line-height: 0.95; letter-spacing: 0.01em;
+      color: var(--light); margin: 0;
+    }
+    .orange-rule-small { width: 56px; height: 3px; background-color: var(--orange); margin: 14px 0 24px 0; }
+
+    /* About Section */
+    .about-section { background-color: var(--light); border-bottom: 2px solid var(--light-gray); }
+    .about-grid { display: grid; grid-template-columns: 55fr 45fr; gap: 72px; }
+    .about-text {
+      font-weight: 400; font-size: 1rem; line-height: 1.74; color: var(--warm-gray);
+      margin-bottom: 32px;
+    }
+    .feature-item {
+      border-top: 1px solid var(--light-gray); padding: 16px 0;
+      display: grid; grid-template-columns: 200px 1fr; align-items: baseline;
+    }
+    .feature-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; color: var(--dark); font-size: 1.1rem; }
+    .feature-desc { font-weight: 400; color: var(--warm-gray); font-size: 0.9rem; }
+    .contact-box { background-color: var(--dark); padding: 36px 32px; color: var(--light); }
+    .contact-box-label {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 600;
+      font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--orange);
+    }
+    .contact-box-phone { margin: 12px 0; }
+    .contact-box-phone a {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 1.8rem; color: var(--light); transition: color 0.2s ease;
+    }
+    .contact-box-phone a:hover { color: var(--orange); }
+    .contact-box-divider { border-top: 1px solid rgba(254,254,254,0.08); margin: 14px 0; }
+    .contact-box-email { margin-top: 14px; }
+    .contact-box-email a {
+      font-size: 0.875rem; color: rgba(254,254,254,0.5); transition: color 0.2s ease;
+    }
+    .contact-box-email a:hover { color: var(--orange); }
+    .contact-box-address { font-size: 0.875rem; color: rgba(254,254,254,0.5); margin-top: 8px; }
+    .contact-box-hours {
+      font-weight: 300; font-style: italic; font-size: 0.8rem;
+      color: rgba(254,254,254,0.28); margin-top: 14px;
+    }
+
+    /* Services Section */
+    .services-section { background-color: var(--dark-surface); position: relative; overflow: hidden; }
+    .services-header { text-align: center; margin-bottom: 56px; }
+    .services-subtitle {
+      font-weight: 300; font-style: italic; font-size: 1.05rem;
+      color: rgba(254,254,254,0.45); margin-top: 8px;
+    }
+    .services-grid-wrapper { background-color: rgba(254, 254, 254, 0.06); padding: 1px; margin-bottom: 40px; }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1px; }
+    .service-card {
+      background-color: var(--dark); padding: 28px 24px; transition: background-color 0.2s ease;
+    }
+    .service-icon { font-size: 1.6rem; margin-bottom: 12px; display: block; }
+    .service-name {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      color: var(--light); font-size: 1.05rem; transition: color 0.2s ease;
+    }
+    .service-desc {
+      font-weight: 300; color: rgba(254, 254, 254, 0.45); font-size: 0.875rem;
+      line-height: 1.6; margin-top: 6px;
+    }
+    .service-card:hover { background-color: var(--mid-dark); }
+    .service-card:hover .service-name { color: var(--orange); }
+    .services-banner {
+      background-color: var(--orange); padding: 24px 48px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .services-banner-text { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-style: italic; color: var(--light); font-size: 1.1rem; }
+    .services-banner-btn {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 600; color: var(--light);
+      font-size: 1rem; border: 1px solid rgba(254, 254, 254, 0.5); padding: 8px 20px;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .services-banner-btn:hover { background-color: rgba(254, 254, 254, 0.1); border-color: var(--light); }
+
+    /* Gallery */
+    .gallery-section { background-color: var(--light); border-top: 1px solid var(--light-gray); }
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 32px; }
+    .gallery-img {
+      aspect-ratio: 4/3; object-fit: cover; border: 2px solid var(--light-gray);
+      display: block; width: 100%; transition: opacity 0.2s ease, outline 0.2s ease;
+    }
+    .gallery-img:hover { opacity: 0.85; outline: 3px solid var(--orange); outline-offset: -3px; }
+
+    /* Hours */
+    .hours-section { background-color: var(--dark); position: relative; overflow: hidden; }
+    .schedule-box { max-width: 500px; margin: 0 auto; border: 1px solid rgba(254,254,254,0.1); background-color: rgba(254,254,254,0.03); }
+    .schedule-header {
+      background-color: var(--orange); padding: 14px 28px;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; color: var(--light);
+      text-transform: uppercase; letter-spacing: 0.05em; font-size: 1.1rem;
+    }
+    .schedule-row { padding: 14px 28px; border-bottom: 1px solid rgba(254,254,254,0.07); display: flex; justify-content: space-between; align-items: center; }
+    .schedule-day { font-weight: 500; color: var(--light); }
+    .schedule-time { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; color: var(--orange); font-size: 1.1rem; }
+    .saturday-time { color: var(--orange-light); }
+    .sunday-row { background-color: rgba(0,0,0,0.15); border-bottom: none; }
+    .sunday-time { font-weight: 400; color: rgba(254,254,254,0.25); font-size: 0.9rem; letter-spacing: 0.05em; }
+    .hours-footer { font-weight: 300; font-style: italic; color: rgba(254,254,254,0.35); text-align: center; margin-top: 24px; font-size: 0.95rem; }
+
+    /* Reviews */
+    .reviews-section { background-color: var(--light); border-top: 1px solid var(--light-gray); }
+    .reviews-grid { display: flex; gap: 20px; margin-top: 32px; }
+    .review-card { flex: 1; background-color: #F5F4F1; border-left: 4px solid var(--orange); padding: 28px; display: flex; flex-direction: column; }
+    .review-quote { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; color: var(--orange); font-size: 4rem; line-height: 0.8; height: 2rem; margin-bottom: 8px; }
+    .review-text { font-style: italic; color: var(--dark); font-size: 1rem; line-height: 1.7; flex-grow: 1; }
+    .review-stars { font-family: 'Barlow Condensed', sans-serif; font-weight: 600; color: var(--orange); font-size: 0.95rem; margin-top: 16px; }
+    .review-author { color: var(--warm-gray); font-size: 0.8rem; margin-top: 4px; }
+    .reviews-more { text-align: center; margin-top: 40px; }
+    .reviews-fb-link {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 600; color: var(--orange);
+      font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.15em; transition: color 0.2s ease;
+    }
+    .reviews-fb-link:hover { color: var(--dark); }
+
+    /* Contact */
+    .contact-section { background-color: var(--dark-surface); position: relative; overflow: hidden; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+    .contact-desc { font-weight: 300; color: rgba(254, 254, 254, 0.55); font-size: 1rem; line-height: 1.74; margin-bottom: 32px; }
+    .contact-row { border-bottom: 1px solid rgba(254,254,254,0.07); padding: 18px 0; }
+    .contact-row:last-child { border-bottom: none; }
+    .contact-row-label { font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--orange); margin-bottom: 4px; }
+    .contact-phone a { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; color: var(--light); font-size: 1.3rem; transition: color 0.2s ease; }
+    .contact-phone a:hover { color: var(--orange); }
+    .contact-email a { color: rgba(254,254,254,0.65); transition: color 0.2s ease; }
+    .contact-email a:hover { color: var(--orange); }
+    .contact-address { color: rgba(254,254,254,0.65); }
+    .contact-fb a { font-family: 'Barlow Condensed', sans-serif; font-weight: 600; color: var(--orange); transition: color 0.2s ease; }
+    .contact-fb a:hover { color: var(--light); }
+    .contact-cta {
+      background-color: var(--orange); color: var(--light); font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.06em;
+      padding: 14px 32px; margin-top: 24px; display: block; width: fit-content; transition: background-color 0.2s ease;
+    }
+    .contact-cta:hover { background-color: var(--orange-hover); }
+    .map-box { height: 380px; border: 2px solid rgba(254,254,254,0.1); overflow: hidden; }
+    .map-box iframe { display: block; width: 100%; height: 100%; }
+
+    /* Footer */
+    .footer { background-color: #141312; border-top: 3px solid var(--orange); padding: 28px 0; color: var(--light); }
+    .footer-top { display: flex; justify-content: space-between; align-items: center; }
+    .footer-logo { display: flex; align-items: center; gap: 10px; }
+    .footer-logo-img { width: 28px; height: 28px; object-fit: cover; }
+    .footer-logo-text { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 0.95rem; letter-spacing: 0.06em; }
+    .footer-info { font-weight: 300; color: rgba(254, 254, 254, 0.25); font-size: 0.85rem; }
+    .footer-copy { font-weight: 300; color: rgba(254, 254, 254, 0.15); font-size: 0.8rem; }
+    .footer-divider { border-top: 1px solid rgba(254,254,254,0.06); margin: 12px 0; }
+    .footer-bottom { text-align: center; font-weight: 300; color: rgba(254,254,254,0.2); font-size: 0.8rem; }
+    .footer-bottom a { transition: color 0.2s ease; }
+    .footer-bottom a:hover { color: var(--orange); }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-hamburger { display: block; }
+      .nav-phone-desktop { display: none; }
+      .nav-menu {
+        display: none; position: fixed; top: 58px; left: 0; width: 100%; height: calc(100vh - 58px);
+        background-color: var(--dark); flex-direction: column; justify-content: center; align-items: center; gap: 32px;
+        z-index: 105; padding: 40px 20px;
+      }
+      .nav-phone-mobile { display: block; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; color: var(--orange); font-size: 1.5rem; margin-top: 16px; }
+      .nav-link { font-size: 1.3rem; }
+      .nav-toggle:checked ~ .nav-menu { display: flex; }
+      .nav-toggle:checked ~ .nav-hamburger span:nth-child(1) { top: 8px; transform: rotate(135deg); }
+      .nav-toggle:checked ~ .nav-hamburger span:nth-child(2) { opacity: 0; left: -60px; }
+      .nav-toggle:checked ~ .nav-hamburger span:nth-child(3) { top: 8px; transform: rotate(-135deg); }
+      
+      .hero-vertical { display: none; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .feature-item { grid-template-columns: 1fr; gap: 4px; }
+      .services-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+      .services-banner { flex-direction: column; gap: 16px; text-align: center; padding: 24px; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .reviews-grid { flex-direction: column; }
+      .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+      .footer-top { flex-direction: column; gap: 12px; text-align: center; }
+      .footer-bottom { line-height: 1.5; }
+    }
+    @media (max-width: 480px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#" class="nav-logo">
+        <img src="https://i.ibb.co/mrC3rGHT/475732251-1369475040856137-6380874617741974491-n-Photoroom.png" alt="Logo" class="nav-logo-img">
+        <div class="nav-logo-text">
+          <span class="logo-name">BOCIANIE GNIAZDO</span>
+          <span class="logo-sub">DRUKARNIA</span>
+        </div>
+      </a>
+      
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+      
+      <nav class="nav-menu">
+        <a href="#oferta" class="nav-link">Oferta</a>
+        <a href="#galeria" class="nav-link">Galeria</a>
+        <a href="#godziny" class="nav-link">Godziny</a>
+        <a href="#opinie" class="nav-link">Opinie</a>
+        <a href="#kontakt" class="nav-link">Kontakt</a>
+        <a href="tel:607242901" class="nav-phone-mobile">607 242 901</a>
+      </nav>
+      
+      <a href="tel:607242901" class="nav-phone-desktop">607 242 901</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="texture-bg"></div>
+    <div class="hero-vertical">DRUK · REKLAMA · GADŻETY · TUREK</div>
+    <div class="hero-bg-num">4</div>
+    <div class="hero-content">
+      <div class="hero-label">Turek · ul. Nowa 8</div>
+      <div class="thick-rule"></div>
+      <h1 class="hero-title">
+        <span>DRUKARNIA</span>
+        <span class="highlight">BOCIANIE</span>
+        <span class="subtitle">GNIAZDO</span>
+      </h1>
+      <p class="hero-desc">Ulotki, wizytówki, banery, plakaty, koszulki, oklejanie aut i wiele więcej. Szybka realizacja, profesjonalna obsługa.</p>
+      <div class="hero-links">
+        <a href="#oferta" class="hero-link-primary">→ Zobacz ofertę</a>
+        <a href="#kontakt" class="hero-link-secondary">→ Kontakt</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="o-drukarni" class="about-section section-padding">
+    <div class="container about-grid">
+      <div class="about-left">
+        <span class="section-label">O DRUKARNI</span>
+        <h2 class="section-title-dark">Drukujemy wszystko. Szybko i porządnie.</h2>
+        <div class="orange-rule-small"></div>
+        <p class="about-text">Drukarnia Bocianie Gniazdo w Turku to pełnoserwisowa drukarnia i agencja reklamowa. Od prostej ulotki po kompleksowe oklejanie auta — realizujemy każde zlecenie z dbałością o jakość i termin.</p>
+        
+        <div class="feature-list">
+          <div class="feature-item">
+            <div class="feature-title">Szybka realizacja</div>
+            <div class="feature-desc">zlecenia od ręki, ekspresowe terminy</div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-title">Pełen zakres</div>
+            <div class="feature-desc">druk, reklama, odzież, gadżety</div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-title">Bezpośredni kontakt</div>
+            <div class="feature-desc">miła obsługa, pomoc na każdym etapie</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="about-right">
+        <div class="contact-box">
+          <div class="contact-box-label">KONTAKT</div>
+          <div class="contact-box-phone">
+            <a href="tel:607242901">607 242 901</a>
+          </div>
+          <div class="contact-box-divider"></div>
+          <div class="contact-box-email">
+            <a href="mailto:biuro@bocianie-gniazdo.eu">biuro@bocianie-gniazdo.eu</a>
+          </div>
+          <div class="contact-box-address">ul. Nowa 8, 62-700 Turek</div>
+          <div class="contact-box-hours">Pon–Pt 08:00–18:00 · Sob 08:00–15:00</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="oferta" class="services-section section-padding">
+    <div class="texture-bg"></div>
+    <div class="container">
+      <div class="services-header">
+        <span class="section-label">OFERTA</span>
+        <h2 class="section-title-light">Co drukujemy</h2>
+        <p class="services-subtitle">i nie tylko drukujemy — pełen zakres usług reklamowych</p>
+      </div>
+      
+      <div class="services-grid-wrapper">
+        <div class="services-grid">
+          <div class="service-card">
+            <h3 class="service-name">Ulotki</h3>
+            <p class="service-desc">Projektowanie i druk w każdym nakładzie</p>
+          </div>
+          <div class="service-card">
+            <h3 class="service-name">Wizytówki</h3>
+            <p class="service-desc">Standardowe, laminowane, zaokrąglone</p>
+          </div>
+          <div class="service-card">
+            <h3 class="service-name">Banery</h3>
+            <p class="service-desc">Wielkoformatowy druk banerów reklamowych</p>
+          </div>
+          <div class="service-card">
+            <h3 class="service-name">Plakaty</h3>
+            <p class="service-desc">Plakaty A3, A2, A1 i formaty niestandardowe</p>
+          </div>
+          <div class="service-card">
+            <h3 class="service-name">Pieczątki</h3>
+            <p class="service-desc">Pieczątki firmowe i osobiste na zamówienie</p>
+          </div>
+          <div class="service-card">
+            <h3 class="service-name">Naklejki</h3>
+            <p class="service-desc">Folie, naklejki znamionowe, etykiety</p>
+          </div>
+          <div class="service-card">
+            <h3 class="service-name">Kubki</h3>
+            <p class="service-desc">Kubki z logo lub grafiką — na prezent i reklamę</p>
+          </div>
+          <div class="service-card">
+            <h3 class="service-name">Gadżety reklamowe</h3>
+            <p class="service-desc">Długopisy, smycze, kalendarze i inne</p>
+          </div>
+          <div class="service-card">
+            <h3 class="service-name">Oklejanie aut</h3>
+            <p class="service-desc">Reklama na pojazdach, folie pełne i wycinane</p>
+          </div>
+          <div class="service-card">
+            <h3 class="service-name">Koszulki i bluzy</h3>
+            <p class="service-desc">Nadruk z Twoim logo lub grafiką</p>
+          </div>
+          <div class="service-card">
+            <h3 class="service-name">Torby reklamowe</h3>
+            <p class="service-desc">Papierowe, bawełniane, z logo firmy</p>
+          </div>
+          <div class="service-card">
+            <h3 class="service-name">Kalendarze</h3>
+            <p class="service-desc">Ścienne, biurkowe, trójdzielne z nadrukiem</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="services-banner">
+        <div class="services-banner-text">Nie widzisz czegoś na liście? Zadzwoń — na pewno to zrobimy.</div>
+        <a href="tel:607242901" class="services-banner-btn">607 242 901 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section id="galeria" class="gallery-section section-padding">
+    <div class="container">
+      <span class="section-label">GALERIA</span>
+      <h2 class="section-title-dark">Nasze realizacje</h2>
+      
+      <div class="gallery-grid">
+        <img src="https://i.ibb.co/g5pp7Hp/71967196-496976667551910-238500891156545536-n.jpg" alt="Realizacja 1" class="gallery-img">
+        <img src="https://i.ibb.co/VkYjgkP/489820134-1423621482108159-8492347144307121437-n.jpg" alt="Realizacja 2" class="gallery-img">
+        <img src="https://i.ibb.co/s92tczsf/505836888-1475778163559157-4602960644960428785-n.jpg" alt="Realizacja 3" class="gallery-img">
+      </div>
+    </div>
+  </section>
+
+  <!-- Hours Section -->
+  <section id="godziny" class="hours-section section-padding">
+    <div class="texture-bg"></div>
+    <div class="container">
+      <div class="services-header">
+        <span class="section-label">GODZINY OTWARCIA</span>
+        <h2 class="section-title-light">Kiedy jesteśmy</h2>
+      </div>
+      
+      <div class="schedule-box">
+        <div class="schedule-header">GODZINY PRACY</div>
+        <div class="schedule-row">
+          <span class="schedule-day">Poniedziałek</span>
+          <span class="schedule-time">08:00 – 18:00</span>
+        </div>
+        <div class="schedule-row">
+          <span class="schedule-day">Wtorek</span>
+          <span class="schedule-time">08:00 – 18:00</span>
+        </div>
+        <div class="schedule-row">
+          <span class="schedule-day">Środa</span>
+          <span class="schedule-time">08:00 – 18:00</span>
+        </div>
+        <div class="schedule-row">
+          <span class="schedule-day">Czwartek</span>
+          <span class="schedule-time">08:00 – 18:00</span>
+        </div>
+        <div class="schedule-row">
+          <span class="schedule-day">Piątek</span>
+          <span class="schedule-time">08:00 – 18:00</span>
+        </div>
+        <div class="schedule-row">
+          <span class="schedule-day">Sobota</span>
+          <span class="schedule-time saturday-time">08:00 – 15:00</span>
+        </div>
+        <div class="schedule-row sunday-row">
+          <span class="schedule-day">Niedziela</span>
+          <span class="schedule-time sunday-time">ZAMKNIĘTE</span>
+        </div>
+      </div>
+      
+      <p class="hours-footer">Zapraszamy — chętnie pomożemy z każdym zamówieniem.</p>
+    </div>
+  </section>
+
+  <!-- Reviews Section -->
+  <section id="opinie" class="reviews-section section-padding">
+    <div class="container">
+      <span class="section-label">OPINIE KLIENTÓW</span>
+      <h2 class="section-title-dark">Co mówią o nas</h2>
+      
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-quote">“</div>
+          <p class="review-text">Bardzo dobry kontakt, zlecenie zrobione od ręki. Bardzo pomocna i miła obsługa, polecam</p>
+          <div class="review-stars">★★★★★</div>
+          <div class="review-author">— Klient Drukarni</div>
+        </div>
+        <div class="review-card">
+          <div class="review-quote">“</div>
+          <p class="review-text">Polecam! Bardzo dobry kontakt i mega szybki czas realizacji zamówienia!</p>
+          <div class="review-stars">★★★★★</div>
+          <div class="review-author">— Klient Drukarni</div>
+        </div>
+        <div class="review-card">
+          <div class="review-quote">“</div>
+          <p class="review-text">Pełen profesjonalizm!!!! POLECAM</p>
+          <div class="review-stars">★★★★★</div>
+          <div class="review-author">— Klient Drukarni</div>
+        </div>
+      </div>
+      
+      <div class="reviews-more">
+        <a href="https://www.facebook.com/4koloryturek/reviews/?id=100033809636396&sk=reviews" target="_blank" rel="noopener noreferrer" class="reviews-fb-link">WIĘCEJ OPINII NA FACEBOOKU →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="kontakt" class="contact-section section-padding">
+    <div class="texture-bg"></div>
+    <div class="container contact-grid">
+      <div class="contact-left">
+        <span class="section-label">KONTAKT I DOJAZD</span>
+        <h2 class="section-title-light">Napisz lub wpadnij.</h2>
+        <div class="orange-rule-small"></div>
+        <p class="contact-desc">Czekamy na Ciebie od poniedziałku do soboty. Zadzwoń, napisz lub wpadnij do nas do Turku — chętnie omówimy Twoje zlecenie.</p>
+        
+        <div class="contact-info">
+          <div class="contact-row">
+            <div class="contact-row-label">TELEFON</div>
+            <div class="contact-phone">
+              <a href="tel:607242901">607 242 901</a>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-row-label">E-MAIL</div>
+            <div class="contact-email">
+              <a href="mailto:biuro@bocianie-gniazdo.eu">biuro@bocianie-gniazdo.eu</a>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-row-label">ADRES</div>
+            <div class="contact-address">ul. Nowa 8, 62-700 Turek</div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-row-label">FACEBOOK</div>
+            <div class="contact-fb">
+              <a href="https://www.facebook.com/4koloryturek/" target="_blank" rel="noopener noreferrer">Drukarnia Bocianie Gniazdo →</a>
+            </div>
+          </div>
+        </div>
+        
+        <a href="tel:607242901" class="contact-cta">ZADZWOŃ TERAZ: 607 242 901</a>
+      </div>
+      
+      <div class="contact-right">
+        <div class="map-box">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2455.762596187517!2d18.504409677096884!3d52.011203773773936!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x471b1f532ca7aa41%3A0x7cd3da8bc7f9e18c!2sNowa%208%2C%2062-700%20Turek!5e0!3m2!1spl!2spl!4v1782465203512!5m2!1spl!2spl" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-logo">
+          <img src="https://i.ibb.co/mrC3rGHT/475732251-1369475040856137-6380874617741974491-n-Photoroom.png" alt="Logo" class="footer-logo-img">
+          <span class="footer-logo-text">BOCIANIE GNIAZDO</span>
+        </div>
+        <div class="footer-info">Drukarnia · Turek</div>
+        <div class="footer-copy">© 2026</div>
+      </div>
+      
+      <div class="footer-divider"></div>
+      
+      <div class="footer-bottom">
+        ul. Nowa 8, 62-700 Turek · <a href="tel:607242901">607 242 901</a> · <a href="mailto:biuro@bocianie-gniazdo.eu">biuro@bocianie-gniazdo.eu</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

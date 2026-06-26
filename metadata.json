@@ -1,0 +1,6 @@
+{
+  "name": "Drukarnia Bocianie Gniazdo",
+  "description": "Drukarnia Bocianie Gniazdo w Turku. Ulotki, wizytówki, banery, koszulki, oklejanie aut i gadżety reklamowe. Szybka realizacja. Tel: 607 242 901",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
